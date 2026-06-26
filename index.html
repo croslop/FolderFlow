@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FolderFlow // Video Project Organizer</title>
+    <!-- Google Fonts: Outfit & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">📁</span>
+                <h1>Folder<span>Flow</span></h1>
+            </div>
+            <p class="subtitle">Video projeleriniz için otomatik, şık ve hızlı klasör düzenleyici</p>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+            <!-- Step 1: Directory Selection -->
+            <section class="section step-section" id="step-select">
+                <div class="section-header">
+                    <span class="step-badge">1</span>
+                    <h2>Hedef Proje Klasörünü Seçin</h2>
+                </div>
+                
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="icon-wrapper">
+                            <svg class="folder-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Masaüstündeki Ana Klasörünüzü Gösterin</h3>
+                        <p>Daha önceden oluşturduğunuz ana klasörü seçmek için tıklayın</p>
+                        <button class="btn btn-secondary" id="btn-select-folder">Klasör Seç</button>
+                    </div>
+                </div>
+
+                <div class="selected-folder-info hidden" id="folder-info">
+                    <div class="info-icon">🎯</div>
+                    <div class="info-text">
+                        <span class="label">Seçilen Proje Klasörü</span>
+                        <h3 id="folder-name">Bootcamp 1.gün</h3>
+                    </div>
+                    <button class="btn-change" id="btn-change-folder">Değiştir</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Template Selection -->
+            <section class="section step-section disabled" id="step-template">
+                <div class="section-header">
+                    <span class="step-badge">2</span>
+                    <h2>Klasör Şablonu Seçin</h2>
+                </div>
+
+                <div class="templates-grid">
+                    <!-- Template Card 1 -->
+                    <div class="template-card active" data-template="standard">
+                        <div class="template-icon">🎬</div>
+                        <h3>Standart Kurgu</h3>
+                        <p>Tüm büyük video projeleri ve YouTube videoları için ideal, detaylı yapı.</p>
+                        <span class="folder-count">6 Ana Klasör, 12 Alt Klasör</span>
+                    </div>
+
+                    <!-- Template Card 2 -->
+                    <div class="template-card" data-template="social">
+                        <div class="template-icon">📱</div>
+                        <h3>Sosyal Medya</h3>
+                        <p>TikTok, Reels, Shorts ve hızlı içerikler için optimize edilmiş sade yapı.</p>
+                        <span class="folder-count">5 Ana Klasör</span>
+                    </div>
+
+                    <!-- Template Card 3 -->
+                    <div class="template-card" data-template="minimal">
+                        <div class="template-icon">⚡</div>
+                        <h3>Minimalist</h3>
+                        <p>Sadece ham görüntüler ve çıktılar için en temel klasör düzeni.</p>
+                        <span class="folder-count">2 Ana Klasör</span>
+                    </div>
+                </div>
+
+                <div class="editor-selection-wrapper">
+                    <h3>Kurgu Programı Proje Dosyası (İsteğe Bağlı)</h3>
+                    <p>Klasörlerle birlikte, seçtiğiniz kurgu programına ait boş bir proje dosyası da otomatik oluşturulur.</p>
+                    <div class="editor-options">
+                        <div class="editor-option active" data-editor="none">
+                            <span class="editor-logo logo-none">❌</span>
+                            <div class="editor-text">
+                                <span class="editor-title">Dosya Oluşturma</span>
+                                <span class="editor-desc">Sadece Klasörler</span>
+                            </div>
+                        </div>
+                        <div class="editor-option" data-editor="premiere">
+                            <span class="editor-logo logo-pr">Pr</span>
+                            <div class="editor-text">
+                                <span class="editor-title">Premiere Pro</span>
+                                <span class="editor-desc">.prproj dosyası</span>
+                            </div>
+                        </div>
+                        <div class="editor-option" data-editor="resolve">
+                            <span class="editor-logo logo-dr">Dr</span>
+                            <div class="editor-text">
+                                <span class="editor-title">DaVinci Resolve</span>
+                                <span class="editor-desc">.drp dosyası</span>
+                            </div>
+                        </div>
+                        <div class="editor-option" data-editor="aftereffects">
+                            <span class="editor-logo logo-ae">Ae</span>
+                            <div class="editor-text">
+                                <span class="editor-title">After Effects</span>
+                                <span class="editor-desc">.aep dosyası</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Preview and Action -->
+            <section class="section step-section disabled" id="step-action">
+                <div class="section-header">
+                    <span class="step-badge">3</span>
+                    <h2>Önizleme ve Oluşturma</h2>
+                </div>
+
+                <div class="preview-container">
+                    <h3>Oluşturulacak Klasör Yapısı Önizlemesi</h3>
+                    <div class="tree-view" id="tree-view">
+                        <!-- Dynamic Tree View generated by JS -->
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-large disabled" id="btn-create-structure">
+                        <span class="btn-text">Klasör Yapısını Oluştur</span>
+                        <span class="btn-loader hidden"></span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success Modal / Toast -->
+        <div class="modal-overlay hidden" id="success-modal">
+            <div class="modal-card">
+                <div class="success-icon-animation">
+                    <div class="checkmark-circle">
+                        <div class="background"></div>
+                        <div class="checkmark draw"></div>
+                    </div>
+                </div>
+                <h2>Harika! Projeniz Hazır</h2>
+                <p id="success-message">Klasörler başarıyla oluşturuldu.</p>
+                <button class="btn btn-primary" id="btn-modal-close">Tamam</button>
+            </div>
+        </div>
+
+        <!-- Move Files Confirmation Modal -->
+        <div class="modal-overlay hidden" id="confirm-move-modal">
+            <div class="modal-card" style="border-color: rgba(0, 210, 255, 0.2); box-shadow: 0 10px 40px rgba(0, 210, 255, 0.15);">
+                <div class="confirm-icon" style="font-size: 3.5rem; margin-bottom: 0.5rem;">
+                    🔄
+                </div>
+                <h2 style="background: linear-gradient(135deg, #ffffff 40%, var(--primary-color) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Dosyalar Düzenlensin mi?</h2>
+                <p>Ana dizindeki mevcut dosyalar (videolar, sesler, görseller vb.) otomatik olarak yeni oluşturulan klasörlere taşınsın mı?</p>
+                <div class="modal-actions" style="display: flex; gap: 1rem; width: 100%; margin-top: 0.5rem;">
+                    <button class="btn btn-primary" id="btn-move-yes" style="flex: 1; padding: 0.75rem 1.5rem; font-size: 1rem;">Evet, Taşı</button>
+                    <button class="btn btn-secondary" id="btn-move-no" style="flex: 1; padding: 0.75rem 1.5rem; font-size: 1rem;">Hayır, Kalsın</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>FolderFlow © 2026 // Video editörleri için sevgiyle geliştirildi.</p>
+        </footer>
+    </div>
+
+    <!-- Canvas for CSS Confetti -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
